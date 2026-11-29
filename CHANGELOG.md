@@ -4,6 +4,13 @@ All notable changes to `__MODULE_REPO__` are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **The `core_api` comment moved onto its own line.** `workbench-core` reads
+  an inline `# comment` after `core_api` as part of the version range, so a
+  module generated from this template was held at any Core API version until
+  it removed the comment. Keep comments on their own line.
+
 ### Added
 
 - **`tests/check-no-bare-alias.sh` guard (workbench-core D124).** Fails on
