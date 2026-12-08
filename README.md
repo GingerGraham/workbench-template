@@ -1,33 +1,46 @@
-# __MODULE_REPO__
+# workbench-__MODULE_SHORT__
 
-<!-- TODO: one-sentence description of what this module does. -->
+<!-- TODO: one paragraph — what this module is for, in the reader's terms. -->
 
-An **ecosystem module** (`workbench-core` ARCHITECTURE.md §2) — meaningless
-standalone. Requires `workbench-core` installed first:
+## Why use it
+
+<!-- TODO: 3–6 bullets, each a problem this module solves. -->
+
+## Install
+
+Needs [workbench-core](https://github.com/GingerGraham/workbench-core) only.
 
 ```sh
 wb add __MODULE_SHORT__
-# or, as part of a bundle:
-wb install --bundle <bundle-name>
 ```
 
-## What this module does
+New to workbench? Start with [Getting started](https://github.com/GingerGraham/workbench-core/blob/main/docs/guide/getting-started.md).
 
-<!-- TODO: numbered list of what this module actually installs/configures. -->
+## Quick start
 
-## What this module does NOT do
+<!-- TODO: the shortest useful path, as commands with one-line comments. -->
 
-<!-- TODO: explicit non-goals, and anything intentionally left to the
-     machine owner or to another module. -->
+## What it does
 
-## Shell functions
+<!-- TODO: one ### per concept, 2–5 sentences, ending with a link to its docs/ page. -->
 
-<!-- TODO: if this module registers shell content (register.shell[] in
-     workbench.yml), document the functions/aliases it adds here. -->
+## Guides
 
-## Requires
+| Page | Read it when | In the shell |
+|---|---|---|
+| [Reference](docs/reference.md) | You want every command, alias, installer and setting. | `wb module docs __MODULE_SHORT__ reference` |
 
-<!-- TODO: any binaries this module assumes are already installed. -->
+## Works with
+
+<!-- TODO: other modules this one pairs with, and what the pairing gives you. Absolute links. -->
+
+## Requirements
+
+<!-- TODO -->
+
+## Working on this module
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) and [SECURITY.md](SECURITY.md).
 
 ---
 
