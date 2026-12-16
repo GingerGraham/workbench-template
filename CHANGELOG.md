@@ -28,6 +28,23 @@ All notable changes to `__MODULE_REPO__` are documented here.
   otherwise run inside sourced module code. A trailing `# wb-allow-bare`
   comment allows a line on purpose. Modules generated from this template
   inherit the guard.
+- **`tests/check-no-local-in-loop.sh` guard (workbench-core D157).** Fails
+  on a bare `local x` (no value) inside a `for`, `while` or `until` body in
+  `shell/`, `hooks/`, `bin/`, `lib/` or `bootstrap.sh` (whichever the module
+  has). In zsh that prints `x=value` to stdout on every iteration after the
+  first, which corrupts any output a function returns; bash prints nothing,
+  so bash-only tests never see it. Declare loop variables once above the
+  loop. A trailing `# wb-allow-local` comment allows a line on purpose.
+  Modules generated from this template inherit the guard.
+- **`tests/check-no-echo-pipe-grep-q.sh` guard (workbench-core D159).** Fails
+  on `echo` or `printf` piped into `grep -q` (also through middle stages and
+  after `&&`) in `tests/`, `.github/scripts/`, `shell/`, `hooks/`, `bin/` and
+  `lib/`. `grep -q` stops at its first match, the writer can then fail with a
+  broken pipe, and under `set -o pipefail` a match that was found reads as
+  missing, at random and mostly on slow CI runners. Write
+  `grep -q -- "pattern" <<< "${VAR}"` instead. A trailing
+  `# wb-allow-echo-grep` comment allows a line on purpose. Modules
+  generated from this template inherit the guard.
 - **Manual `workflow_dispatch` release override.** `release.yml` now
   accepts a `bump_type` (patch/minor/major) input to force a release
   through `workbench-core`'s reusable `module-release.yml`, regardless of
